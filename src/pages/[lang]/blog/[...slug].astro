@@ -3,6 +3,7 @@ import { getCollection, render } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
 import BitMark from '../../../components/BitMark.astro';
 import PostCard from '../../../components/PostCard.astro';
+import Comments from '../../../components/Comments.astro';
 import { categories, ui, formatDate, groupSeries, postUrl, splitId } from '../../../i18n';
 
 export async function getStaticPaths() {
@@ -85,6 +86,8 @@ const catName = categories[post.data.category][lang];
           {newer ? <a class="next" href={postUrl(newer)}><small>{t.next} →</small><span>{newer.data.title}</span></a> : <span />}
         </nav>
       )}
+
+      <Comments lang={lang} />
     </article>
 
     {toc.length > 0 && (
