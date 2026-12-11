@@ -29,6 +29,7 @@ export const ui = {
     noPosts: '아직 글이 없어요.',
     inSeries: '이 시리즈의 글',
     readMore: '읽기',
+    more: '더 보기',
   },
   en: {
     siteTitle: 'Bitory Dev',
@@ -45,6 +46,7 @@ export const ui = {
     noPosts: 'No posts yet.',
     inSeries: 'In this series',
     readMore: 'Read',
+    more: 'See all',
   },
 };
 

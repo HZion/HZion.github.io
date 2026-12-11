@@ -1,6 +1,6 @@
 ---
-// 카테고리·태그 페이지 공용 목록 + 사이드바
-import PostItem from './PostItem.astro';
+// 카테고리·태그 페이지 공용: 카드 그리드 + 사이드바
+import PostCard from './PostCard.astro';
 import Sidebar from './Sidebar.astro';
 import { ui, type Lang, type Post } from '../i18n';
 
@@ -9,13 +9,14 @@ const { lang, heading, list, all } = Astro.props;
 ---
 <div class="with-sidebar page">
   <div>
-    <h1 class="section-title">{heading}</h1>
+    <h1 class="section-title">{heading} <span>{list.length}</span></h1>
     {list.length === 0 && <p>{ui[lang].noPosts}</p>}
-    {list.map((post) => <PostItem post={post} />)}
+    <div class="card-grid">{list.map((post) => <PostCard post={post} />)}</div>
   </div>
   <Sidebar lang={lang} posts={all} />
 </div>
 <style>
   .page { margin-top: 40px; }
-  h1 { font-size: 34px; letter-spacing: -1px; }
+  h1 { font-size: 30px; letter-spacing: -1px; margin-bottom: 20px; }
+  h1 span { color: var(--blue); }
 </style>

@@ -2,10 +2,11 @@
 // 비트 썸네일 규칙
 //   위 4줄  = 카테고리 픽토그램 (같은 카테고리면 같은 모양)
 //   아랫줄  = 카테고리 안에서 몇 번째 글인지 (오래된 순 1부터, 5비트 2진수)
+// variant: 'square' = 목록용 작은 정사각형, 'cover' = 카드 상단 16:9
 import { getPosts, splitId, categories, type Post, type Category } from '../i18n';
 
-interface Props { post: Post }
-const { post } = Astro.props;
+interface Props { post: Post; variant?: 'square' | 'cover' }
+const { post, variant = 'square' } = Astro.props;
 const { lang } = splitId(post);
 
 const glyphs: Record<Category, string[]> = {
@@ -24,15 +25,20 @@ const n = sameCat.findIndex((p) => p.id === post.id) + 1;
 const bits = (n % 32).toString(2).padStart(5, '0');
 const label = `${categories[cat][lang]} #${n}`;
 ---
-<span class="thumb" title={label} aria-hidden="true">
-  {glyphs[cat].join('').split('').map((c) => <b class={c === '1' ? 'on' : ''} />)}
-  {bits.split('').map((c) => <b class={c === '1' ? 'bit on' : 'bit'} />)}
+<span class={`thumb ${variant}`} title={label} aria-hidden="true">
+  <span class="grid">
+    {glyphs[cat].join('').split('').map((c) => <b class={c === '1' ? 'on' : ''} />)}
+    {bits.split('').map((c) => <b class={c === '1' ? 'bit on' : 'bit'} />)}
+  </span>
 </span>
 <style>
-  .thumb { display: grid; grid-template-columns: repeat(5, 1fr); grid-template-rows: repeat(4, 1fr) 1fr; gap: 4px; padding: 14px; width: 96px; height: 96px; border-radius: 14px; background: var(--pale); flex: none; }
+  .thumb { display: flex; align-items: center; justify-content: center; background: var(--pale); flex: none; }
+  .grid { display: grid; grid-template-columns: repeat(5, var(--cell)); grid-auto-rows: var(--cell); gap: var(--gap); }
+  .square { width: 96px; height: 96px; border-radius: 14px; --cell: 10px; --gap: 4px; }
+  .cover { width: 100%; aspect-ratio: 16 / 9; --cell: 14px; --gap: 5px; }
   b { border-radius: 3px; background: #dfe5fb; }
   b.on { background: var(--blue); }
   /* 숫자 줄은 위 그림과 구분되게 진한 색 */
-  b.bit { background: #dfe5fb; }
   b.bit.on { background: var(--ink); }
+  @media (max-width: 520px) { .square { width: 64px; height: 64px; --cell: 7px; --gap: 3px; } }
 </style>

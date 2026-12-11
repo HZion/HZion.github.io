@@ -1,0 +1,39 @@
+---
+import Thumb from './Thumb.astro';
+import { categories, formatDate, postUrl, splitId, type Post } from '../i18n';
+
+interface Props { post: Post }
+const { post } = Astro.props;
+const { lang } = splitId(post);
+---
+<article class="card">
+  <a class="cover" href={postUrl(post)} tabindex="-1" aria-hidden="true"><Thumb post={post} variant="cover" /></a>
+  <div class="body">
+    <a class="cat" href={`/${lang}/category/${post.data.category}/`}>{categories[post.data.category][lang]}</a>
+    <h3><a href={postUrl(post)}>{post.data.title}</a></h3>
+    <p class="desc">{post.data.description}</p>
+    <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate, lang)}</time>
+  </div>
+</article>
+<style>
+  .card { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: var(--bg); transition: border-color .15s, box-shadow .15s; }
+  .card:hover { border-color: #c9d3f7; box-shadow: 0 6px 20px rgba(47, 85, 228, .08); }
+  .body { display: flex; flex-direction: column; gap: 6px; padding: 16px 18px 18px; flex: 1; }
+  .cat { font-size: 13px; font-weight: 700; }
+  h3 { margin: 0; font-size: 17px; line-height: 1.45; letter-spacing: -0.3px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  h3 a { color: var(--ink); }
+  h3 a:hover { color: var(--blue); }
+  .desc { margin: 0; color: var(--soft); font-size: 14px; line-height: 1.6; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  time { margin-top: auto; padding-top: 6px; font-size: 13px; color: var(--soft); }
+  /* 모바일: 왼쪽 작은 썸네일 + 오른쪽 글 */
+  @media (max-width: 560px) {
+    .card { flex-direction: row; gap: 14px; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; padding: 14px 0; }
+    .card:hover { box-shadow: none; }
+    .cover { width: 84px; flex: none; }
+    .cover :global(.thumb) { aspect-ratio: 1; border-radius: 12px; --cell: 7px; --gap: 3px; }
+    .body { padding: 0; gap: 3px; }
+    h3 { font-size: 16px; }
+    .desc { -webkit-line-clamp: 1; font-size: 13px; }
+    time { padding-top: 2px; font-size: 12px; }
+  }
+</style>
