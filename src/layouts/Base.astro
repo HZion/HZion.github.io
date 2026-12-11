@@ -1,5 +1,7 @@
 ---
-import { languages, ui, type Lang } from '../i18n';
+import Header from '../components/Header.astro';
+import { type Lang, type Category } from '../i18n';
+import 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css';
 import '../styles/global.css';
 
 interface Props {
@@ -8,11 +10,11 @@ interface Props {
   description?: string;
   // 언어별 같은 페이지 주소. 번역본이 없는 언어는 빠집니다.
   alternates: Partial<Record<Lang, string>>;
+  current?: Category;
 }
 
-const { lang, title, description = '', alternates } = Astro.props;
+const { lang, title, description = '', alternates, current } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const t = ui[lang];
 ---
 <!doctype html>
 <html lang={lang}>
@@ -31,16 +33,10 @@ const t = ui[lang];
     <meta property="og:url" content={canonical} />
   </head>
   <body>
-    <header>
-      <a class="brand" href={`/${lang}/`}>{t.siteTitle}</a>
-      <nav>
-        {(Object.keys(languages) as Lang[]).map((l) => (
-          <a href={alternates[l] ?? `/${l}/`} aria-current={l === lang ? 'true' : undefined}>
-            {languages[l]}
-          </a>
-        ))}
-      </nav>
-    </header>
-    <main><slot /></main>
+    <div class="wrap">
+      <Header lang={lang} alternates={alternates} current={current} />
+      <main><slot /></main>
+      <footer class="site-footer">© 2026 Bitory Dev · <a href="https://github.com/HZion">GitHub</a></footer>
+    </div>
   </body>
 </html>

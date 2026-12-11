@@ -1,0 +1,15 @@
+---
+// "B" 글자를 5x7 비트 매트릭스로 그린 로고
+interface Props { size?: number }
+const { size = 14 } = Astro.props;
+const rows = ['11110', '10001', '10001', '11110', '10001', '10001', '11110'];
+const gap = Math.max(1, Math.round(size / 5));
+---
+<span class="bitmark" style={`--s:${size}px;--g:${gap}px`} aria-hidden="true">
+  {rows.join('').split('').map((c) => <b class={c === '1' ? 'on' : ''} />)}
+</span>
+<style>
+  .bitmark { display: inline-grid; grid-template-columns: repeat(5, var(--s)); gap: var(--g); flex: none; }
+  b { width: var(--s); height: var(--s); border-radius: calc(var(--s) / 4.5); background: var(--line); }
+  b.on { background: var(--blue); }
+</style>

@@ -2,6 +2,7 @@
 title: '🚀 [C#] 첫 글 — 블로그를 시작하며'
 description: '공장자동화 개발자의 기술 블로그 첫 글'
 pubDate: 2026-12-11
+category: csharp
 tags: ['csharp', 'blog']
 ---
 

@@ -1,0 +1,21 @@
+---
+// 카테고리·태그 페이지 공용 목록 + 사이드바
+import PostItem from './PostItem.astro';
+import Sidebar from './Sidebar.astro';
+import { ui, type Lang, type Post } from '../i18n';
+
+interface Props { lang: Lang; heading: string; list: Post[]; all: Post[] }
+const { lang, heading, list, all } = Astro.props;
+---
+<div class="with-sidebar page">
+  <div>
+    <h1 class="section-title">{heading}</h1>
+    {list.length === 0 && <p>{ui[lang].noPosts}</p>}
+    {list.map((post) => <PostItem post={post} />)}
+  </div>
+  <Sidebar lang={lang} posts={all} />
+</div>
+<style>
+  .page { margin-top: 40px; }
+  h1 { font-size: 34px; letter-spacing: -1px; }
+</style>

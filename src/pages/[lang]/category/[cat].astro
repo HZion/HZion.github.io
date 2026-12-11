@@ -1,0 +1,18 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PostList from '../../../components/PostList.astro';
+import { languages, categories, ui, getPosts, type Lang, type Category } from '../../../i18n';
+
+export function getStaticPaths() {
+  return Object.keys(languages).flatMap((lang) => Object.keys(categories).map((cat) => ({ params: { lang, cat } })));
+}
+
+const lang = Astro.params.lang as Lang;
+const cat = Astro.params.cat as Category;
+const all = await getPosts(lang);
+const name = categories[cat][lang];
+const alternates = Object.fromEntries(Object.keys(languages).map((l) => [l, `/${l}/category/${cat}/`]));
+---
+<Base lang={lang} title={`${name} | ${ui[lang].siteTitle}`} alternates={alternates} current={cat}>
+  <PostList lang={lang} heading={name} list={all.filter((p) => p.data.category === cat)} all={all} />
+</Base>

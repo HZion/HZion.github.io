@@ -1,6 +1,9 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { languages, ui, getPosts, splitId, type Lang } from '../../i18n';
+import BitMark from '../../components/BitMark.astro';
+import PostItem from '../../components/PostItem.astro';
+import Sidebar from '../../components/Sidebar.astro';
+import { languages, categories, ui, getPosts, groupSeries, postUrl, type Lang } from '../../i18n';
 
 export function getStaticPaths() {
   return Object.keys(languages).map((lang) => ({ params: { lang } }));
@@ -9,20 +12,76 @@ export function getStaticPaths() {
 const lang = Astro.params.lang as Lang;
 const t = ui[lang];
 const posts = await getPosts(lang);
+const featured = posts.find((p) => p.data.featured) ?? posts[0];
+const latest = posts.filter((p) => p !== featured).slice(0, 10);
+const series = [...groupSeries(posts).entries()];
 const alternates = Object.fromEntries(Object.keys(languages).map((l) => [l, `/${l}/`]));
 ---
-<Base lang={lang} title={t.siteTitle} alternates={alternates}>
-  <h1>{t.posts}</h1>
-  {posts.length === 0 && <p>{t.noPosts}</p>}
-  <ul class="post-list">
-    {posts.map((post) => (
-      <li>
-        <a href={`/${lang}/blog/${splitId(post).slug}/`}>{post.data.title}</a>
-        <br />
-        <time datetime={post.data.pubDate.toISOString()}>
-          {post.data.pubDate.toLocaleDateString(lang)}
-        </time>
-      </li>
-    ))}
-  </ul>
+<Base lang={lang} title={t.siteTitle} description={t.heroText} alternates={alternates}>
+  <section class="hero">
+    <BitMark size={14} />
+    <div>
+      <h1>{t.heroTitle.split('\n').map((line, i) => <>{i > 0 && <br />}{line}</>)}</h1>
+      <p>{t.heroText}</p>
+    </div>
+  </section>
+
+  {featured && (
+    <a class="feat" href={postUrl(featured)}>
+      <small>{categories[featured.data.category][lang]}</small>
+      <h2>{featured.data.title}</h2>
+      <p>{featured.data.description}</p>
+      <span class="go">{t.readMore}</span>
+    </a>
+  )}
+
+  <div class="with-sidebar">
+    <div>
+      <h2 class="section-title">{t.latest}</h2>
+      {latest.length === 0 && <p>{t.noPosts}</p>}
+      {latest.map((post) => <PostItem post={post} />)}
+
+      {series.length > 0 && (
+        <section class="series">
+          <h2 class="section-title">{t.series}</h2>
+          <div class="series-grid">
+            {series.map(([name, list]) => (
+              <a class="series-card" href={postUrl(list[0])}>
+                <strong>{name}</strong>
+                <span>{t.seriesCount(list.length)}</span>
+                <ol>{list.slice(0, 3).map((p) => <li>{p.data.title}</li>)}</ol>
+              </a>
+            ))}
+          </div>
+        </section>
+      )}
+    </div>
+    <Sidebar lang={lang} posts={posts} />
+  </div>
 </Base>
+<style>
+  .hero { display: flex; gap: 44px; align-items: center; margin: 56px 0 56px; }
+  h1 { margin: 0; font-size: 54px; line-height: 1.12; font-weight: 800; letter-spacing: -2px; }
+  .hero p { margin: 16px 0 0; font-size: 19px; color: var(--soft); max-width: 32em; }
+  .feat { display: block; margin-bottom: 56px; padding: 36px 40px; border-radius: 22px; background: var(--pale); color: var(--ink); }
+  .feat small { color: var(--blue); font-weight: 700; font-size: 14px; }
+  .feat h2 { margin: 8px 0 10px; font-size: 32px; line-height: 1.3; letter-spacing: -1px; max-width: 24em; }
+  .feat p { margin: 0; color: var(--soft); font-size: 17px; }
+  .feat .go { display: inline-block; margin-top: 22px; padding: 9px 18px; border-radius: 999px; background: var(--ink); color: #fff; font-weight: 600; font-size: 14px; }
+  .feat:hover h2 { color: var(--blue); }
+  .series { margin-top: 56px; }
+  .series-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; margin-top: 16px; }
+  .series-card { display: block; padding: 22px; border: 1px solid var(--line); border-radius: 16px; color: var(--ink); }
+  .series-card:hover { border-color: var(--blue); }
+  .series-card strong { display: block; font-size: 18px; letter-spacing: -0.4px; }
+  .series-card span { font-size: 13px; color: var(--blue); font-weight: 600; }
+  .series-card ol { margin: 12px 0 0; padding-left: 18px; color: var(--soft); font-size: 14px; line-height: 1.7; }
+  @media (max-width: 760px) {
+    .hero { flex-direction: column; align-items: flex-start; gap: 24px; margin: 32px 0 40px; }
+    .hero :global(.bitmark) { --s: 9px !important; --g: 2px !important; }
+    h1 { font-size: 36px; letter-spacing: -1.2px; }
+    .hero p { font-size: 17px; }
+    .feat { padding: 26px 24px; margin-bottom: 40px; }
+    .feat h2 { font-size: 24px; }
+  }
+</style>

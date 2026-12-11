@@ -1,0 +1,35 @@
+---
+import BitMark from './BitMark.astro';
+import { languages, categories, ui, type Lang, type Category } from '../i18n';
+
+interface Props { lang: Lang; alternates: Partial<Record<Lang, string>>; current?: Category }
+const { lang, alternates, current } = Astro.props;
+---
+<header class="site-header">
+  <a class="brand" href={`/${lang}/`}><BitMark size={4} /> {ui[lang].siteTitle}</a>
+  <nav class="cats" aria-label={ui[lang].categories}>
+    {(Object.keys(categories) as Category[]).map((c) => (
+      <a href={`/${lang}/category/${c}/`} aria-current={c === current ? 'page' : undefined}>{categories[c][lang]}</a>
+    ))}
+  </nav>
+  <nav class="langs">
+    {(Object.keys(languages) as Lang[]).map((l) => (
+      <a href={alternates[l] ?? `/${l}/`} aria-current={l === lang ? 'true' : undefined}>{l.toUpperCase()}</a>
+    ))}
+  </nav>
+</header>
+<style>
+  .site-header { display: flex; align-items: center; gap: 32px; padding: 22px 0; }
+  .brand { display: flex; align-items: center; gap: 9px; font-weight: 800; font-size: 18px; color: var(--ink); letter-spacing: -0.3px; }
+  .cats { display: flex; gap: 22px; flex: 1; overflow-x: auto; scrollbar-width: none; }
+  .cats a, .langs a { color: var(--soft); font-weight: 500; font-size: 15px; white-space: nowrap; }
+  .cats a:hover, .langs a:hover, .cats a[aria-current] { color: var(--ink); }
+  .langs { display: flex; gap: 4px; }
+  .langs a { padding: 3px 8px; border-radius: 6px; font-size: 13px; font-weight: 600; }
+  .langs a[aria-current] { background: var(--ink); color: #fff; }
+  @media (max-width: 760px) {
+    .site-header { flex-wrap: wrap; gap: 12px 16px; }
+    .langs { margin-left: auto; }
+    .cats { order: 3; flex-basis: 100%; gap: 18px; }
+  }
+</style>

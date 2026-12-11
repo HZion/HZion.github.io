@@ -1,0 +1,20 @@
+---
+// 썸네일 이미지 대신, 글 주소로 만든 5x5 비트 패턴 (글마다 모양이 다르고 항상 같음)
+interface Props { seed: string }
+const { seed } = Astro.props;
+let h = 2166136261;
+for (const ch of seed) h = Math.imul(h ^ ch.charCodeAt(0), 16777619);
+const cells: boolean[] = [];
+for (let r = 0; r < 5; r++) {
+  const row = [0, 1, 2].map((c) => ((h >>> (r * 3 + c)) & 1) === 1);
+  cells.push(row[0], row[1], row[2], row[1], row[0]); // 좌우 대칭
+}
+---
+<span class="thumb" aria-hidden="true">
+  {cells.map((on) => <b class={on ? 'on' : ''} />)}
+</span>
+<style>
+  .thumb { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; padding: 14px; width: 96px; height: 96px; border-radius: 14px; background: var(--pale); flex: none; }
+  b { border-radius: 3px; background: #dfe5fb; }
+  b.on { background: var(--blue); }
+</style>

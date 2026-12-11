@@ -1,0 +1,65 @@
+---
+import BitMark from './BitMark.astro';
+import { categories, ui, postUrl, type Lang, type Category, type Post } from '../i18n';
+
+interface Props { lang: Lang; posts: Post[] }
+const { lang, posts } = Astro.props;
+const t = ui[lang];
+const counts = (Object.keys(categories) as Category[]).map((c) => [c, posts.filter((p) => p.data.category === c).length] as const);
+const picks = posts.filter((p) => p.data.pick).slice(0, 5);
+const tags = [...new Set(posts.flatMap((p) => p.data.tags))].sort();
+---
+<aside class="sidebar">
+  <section class="profile">
+    <BitMark size={8} />
+    <div>
+      <strong>{t.siteTitle}</strong>
+      <p>{t.profile}</p>
+      <a href="https://github.com/HZion">GitHub</a>
+    </div>
+  </section>
+
+  <section>
+    <h2>{t.categories}</h2>
+    <ul class="cats">
+      {counts.map(([c, n]) => (
+        <li><a href={`/${lang}/category/${c}/`}>{categories[c][lang]}<span>{n}</span></a></li>
+      ))}
+    </ul>
+  </section>
+
+  {picks.length > 0 && (
+    <section>
+      <h2>{t.picks}</h2>
+      <ol class="picks">
+        {picks.map((p) => <li><a href={postUrl(p)}>{p.data.title}</a></li>)}
+      </ol>
+    </section>
+  )}
+
+  {tags.length > 0 && (
+    <section>
+      <h2>{t.tags}</h2>
+      <div class="tags">{tags.map((tag) => <a href={`/${lang}/tag/${tag}/`}>#{tag}</a>)}</div>
+    </section>
+  )}
+</aside>
+<style>
+  .sidebar { display: flex; flex-direction: column; gap: 36px; }
+  h2 { margin: 0 0 12px; font-size: 15px; font-weight: 700; }
+  .profile { display: flex; gap: 16px; align-items: flex-start; padding: 22px; border-radius: 18px; background: var(--pale); }
+  .profile strong { font-size: 16px; }
+  .profile p { margin: 4px 0 8px; font-size: 14px; color: var(--soft); line-height: 1.6; }
+  .profile a { font-size: 14px; font-weight: 600; }
+  ul, ol { list-style: none; margin: 0; padding: 0; }
+  .cats a { display: flex; justify-content: space-between; padding: 7px 0; color: var(--ink); font-size: 15px; }
+  .cats a:hover { color: var(--blue); }
+  .cats span { color: var(--soft); font-variant-numeric: tabular-nums; }
+  .picks { counter-reset: pick; }
+  .picks li { counter-increment: pick; display: flex; gap: 12px; padding: 7px 0; font-size: 15px; line-height: 1.5; }
+  .picks li::before { content: counter(pick); color: var(--blue); font-weight: 800; width: 1ch; flex: none; }
+  .picks a { color: var(--ink); }
+  .picks a:hover { color: var(--blue); }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tags a { padding: 4px 10px; border-radius: 999px; background: var(--pale); font-size: 13px; color: var(--blue); }
+</style>

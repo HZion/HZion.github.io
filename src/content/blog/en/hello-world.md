@@ -2,6 +2,7 @@
 title: '🚀 [C#] First Post — Starting This Blog'
 description: 'The first post of a factory automation developer’s tech blog'
 pubDate: 2026-12-11
+category: csharp
 tags: ['csharp', 'blog']
 ---
 
