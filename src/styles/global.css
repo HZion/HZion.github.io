@@ -51,3 +51,30 @@ a:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; border-ra
 .card-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
 @media (max-width: 1100px) { .card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .card-grid { grid-template-columns: 1fr; gap: 0; } }
+
+/* 글 본문: 제목 앵커 위치 */
+.prose h2, .prose h3 { scroll-margin-top: 24px; }
+
+/* 코드 블록: 언어 표시 + 복사 버튼 */
+.code-block { margin: 1.4em 0; border-radius: 14px; overflow: hidden; background: var(--code-bg); }
+.code-head { display: flex; justify-content: space-between; align-items: center; padding: 8px 10px 8px 18px; border-bottom: 1px solid rgba(255,255,255,.08); font-size: 12px; color: #9aa3b5; font-family: 'JetBrains Mono', ui-monospace, Consolas, monospace; }
+.code-head button { min-height: 32px; padding: 4px 12px; border: 1px solid rgba(255,255,255,.16); border-radius: 8px; background: transparent; color: #d7dce8; font: 600 12px/1 'Pretendard Variable', sans-serif; cursor: pointer; }
+.code-head button:hover { background: rgba(255,255,255,.08); }
+.code-head button:focus-visible { outline: 2px solid #8ea6ff; outline-offset: 2px; }
+.code-block pre { margin: 0 !important; border-radius: 0 !important; }
+
+/* 안내 박스: > [!NOTE] / [!TIP] / [!WARNING] / [!DANGER] */
+.prose .callout { position: relative; padding: 16px 20px 16px 20px; border-radius: 12px; border: 1px solid; }
+.prose .callout::before { display: block; margin-bottom: 4px; font-weight: 700; font-size: 14px; }
+.prose .callout-note { background: #eef2ff; border-color: #d4ddfd; }
+.prose .callout-note::before { content: '참고'; color: #2f55e4; }
+.prose .callout-tip { background: #ecfdf3; border-color: #c6f0d6; }
+.prose .callout-tip::before { content: '팁'; color: #157f3d; }
+.prose .callout-warning { background: #fff8e6; border-color: #fbe3a6; }
+.prose .callout-warning::before { content: '주의'; color: #9a6400; }
+.prose .callout-danger { background: #fdeeee; border-color: #f6caca; }
+.prose .callout-danger::before { content: '위험'; color: #c22c2c; }
+:lang(en) .prose .callout-note::before { content: 'Note'; }
+:lang(en) .prose .callout-tip::before { content: 'Tip'; }
+:lang(en) .prose .callout-warning::before { content: 'Warning'; }
+:lang(en) .prose .callout-danger::before { content: 'Danger'; }

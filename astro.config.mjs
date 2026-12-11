@@ -1,5 +1,6 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
+import remarkCallout from './src/remark-callout.mjs';
 
 // 사이트 주소 (canonical, sitemap 기준)
 export default defineConfig({
@@ -16,5 +17,6 @@ export default defineConfig({
   },
   markdown: {
     shikiConfig: { theme: 'github-dark' },
+    remarkPlugins: [remarkCallout],
   },
 });
