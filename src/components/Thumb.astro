@@ -1,20 +1,38 @@
 ---
-// 썸네일 이미지 대신, 글 주소로 만든 5x5 비트 패턴 (글마다 모양이 다르고 항상 같음)
-interface Props { seed: string }
-const { seed } = Astro.props;
-let h = 2166136261;
-for (const ch of seed) h = Math.imul(h ^ ch.charCodeAt(0), 16777619);
-const cells: boolean[] = [];
-for (let r = 0; r < 5; r++) {
-  const row = [0, 1, 2].map((c) => ((h >>> (r * 3 + c)) & 1) === 1);
-  cells.push(row[0], row[1], row[2], row[1], row[0]); // 좌우 대칭
-}
+// 비트 썸네일 규칙
+//   위 4줄  = 카테고리 픽토그램 (같은 카테고리면 같은 모양)
+//   아랫줄  = 카테고리 안에서 몇 번째 글인지 (오래된 순 1부터, 5비트 2진수)
+import { getPosts, splitId, categories, type Post, type Category } from '../i18n';
+
+interface Props { post: Post }
+const { post } = Astro.props;
+const { lang } = splitId(post);
+
+const glyphs: Record<Category, string[]> = {
+  csharp:   ['01010', '11111', '01010', '11111'], // #
+  database: ['01110', '11111', '10001', '01110'], // 원통
+  factory:  ['10010', '11011', '11111', '11111'], // 톱니 지붕 공장
+  web:      ['01010', '10001', '10001', '01010'], // < >
+  tools:    ['11111', '00100', '00100', '00100'], // 망치
+};
+
+const cat = post.data.category;
+const sameCat = (await getPosts(lang))
+  .filter((p) => p.data.category === cat)
+  .sort((a, b) => a.data.pubDate.valueOf() - b.data.pubDate.valueOf());
+const n = sameCat.findIndex((p) => p.id === post.id) + 1;
+const bits = (n % 32).toString(2).padStart(5, '0');
+const label = `${categories[cat][lang]} #${n}`;
 ---
-<span class="thumb" aria-hidden="true">
-  {cells.map((on) => <b class={on ? 'on' : ''} />)}
+<span class="thumb" title={label} aria-hidden="true">
+  {glyphs[cat].join('').split('').map((c) => <b class={c === '1' ? 'on' : ''} />)}
+  {bits.split('').map((c) => <b class={c === '1' ? 'bit on' : 'bit'} />)}
 </span>
 <style>
-  .thumb { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; padding: 14px; width: 96px; height: 96px; border-radius: 14px; background: var(--pale); flex: none; }
+  .thumb { display: grid; grid-template-columns: repeat(5, 1fr); grid-template-rows: repeat(4, 1fr) 1fr; gap: 4px; padding: 14px; width: 96px; height: 96px; border-radius: 14px; background: var(--pale); flex: none; }
   b { border-radius: 3px; background: #dfe5fb; }
   b.on { background: var(--blue); }
+  /* 숫자 줄은 위 그림과 구분되게 진한 색 */
+  b.bit { background: #dfe5fb; }
+  b.bit.on { background: var(--ink); }
 </style>

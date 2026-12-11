@@ -4,10 +4,10 @@ import { categories, formatDate, postUrl, splitId, type Post } from '../i18n';
 
 interface Props { post: Post }
 const { post } = Astro.props;
-const { lang, slug } = splitId(post);
+const { lang } = splitId(post);
 ---
 <article class="item">
-  <Thumb seed={slug} />
+  <Thumb post={post} />
   <div>
     <p class="meta"><a href={`/${lang}/category/${post.data.category}/`}>{categories[post.data.category][lang]}</a> <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate, lang)}</time></p>
     <h3><a href={postUrl(post)}>{post.data.title}</a></h3>
