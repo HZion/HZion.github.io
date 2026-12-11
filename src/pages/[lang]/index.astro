@@ -1,0 +1,28 @@
+---
+import Base from '../../layouts/Base.astro';
+import { languages, ui, getPosts, splitId, type Lang } from '../../i18n';
+
+export function getStaticPaths() {
+  return Object.keys(languages).map((lang) => ({ params: { lang } }));
+}
+
+const lang = Astro.params.lang as Lang;
+const t = ui[lang];
+const posts = await getPosts(lang);
+const alternates = Object.fromEntries(Object.keys(languages).map((l) => [l, `/${l}/`]));
+---
+<Base lang={lang} title={t.siteTitle} alternates={alternates}>
+  <h1>{t.posts}</h1>
+  {posts.length === 0 && <p>{t.noPosts}</p>}
+  <ul class="post-list">
+    {posts.map((post) => (
+      <li>
+        <a href={`/${lang}/blog/${splitId(post).slug}/`}>{post.data.title}</a>
+        <br />
+        <time datetime={post.data.pubDate.toISOString()}>
+          {post.data.pubDate.toLocaleDateString(lang)}
+        </time>
+      </li>
+    ))}
+  </ul>
+</Base>

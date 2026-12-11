@@ -1,0 +1,45 @@
+---
+import { languages, ui, type Lang } from '../i18n';
+import '../styles/global.css';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description?: string;
+  // 언어별 같은 페이지 주소. 번역본이 없는 언어는 빠집니다.
+  alternates: Partial<Record<Lang, string>>;
+}
+
+const { lang, title, description = '', alternates } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const t = ui[lang];
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {Object.entries(alternates).map(([l, path]) => (
+      <link rel="alternate" hreflang={l} href={new URL(path, Astro.site)} />
+    ))}
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+  </head>
+  <body>
+    <header>
+      <a class="brand" href={`/${lang}/`}>{t.siteTitle}</a>
+      <nav>
+        {(Object.keys(languages) as Lang[]).map((l) => (
+          <a href={alternates[l] ?? `/${l}/`} aria-current={l === lang ? 'true' : undefined}>
+            {languages[l]}
+          </a>
+        ))}
+      </nav>
+    </header>
+    <main><slot /></main>
+  </body>
+</html>
