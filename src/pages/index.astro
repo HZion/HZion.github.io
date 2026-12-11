@@ -1,4 +1,16 @@
 ---
-// 루트(/) 접속 시 기본 언어로 이동
-return Astro.redirect('/ko/');
+// 루트(/) 접속 시 기본 언어(/ko/)로 이동. 검색엔진 소유확인 태그는 루트에도 있어야 해서 직접 작성.
 ---
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <title>Bitory Dev</title>
+    <meta name="naver-site-verification" content="5e5631d836d1d845f62249c2cd77f32792324b72" />
+    <meta http-equiv="refresh" content="0; url=/ko/" />
+    <link rel="canonical" href={new URL('/ko/', Astro.site)} />
+  </head>
+  <body>
+    <a href="/ko/">Bitory Dev</a>
+  </body>
+</html>
