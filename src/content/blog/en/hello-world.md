@@ -27,7 +27,7 @@ Factory software feels different from web services. Behind every screen there ar
 There are two kinds of posts.
 
 - **Problem-solving posts**: a real problem I ran into at work, why it happened, and how I fixed it. Where I can, I include measurements and the environment (versions, data size).
-- **Study notes**: concepts I've studied, explained with analogies, diagrams, and commands you can run yourself.
+- **Study notes**: concepts I've studied, explained with analogies, diagrams, and commands you can run yourself. The first one is [OSI and TCP/IP Layers, Explained for Real-World Work](/en/blog/osi-tcpip-layers/).
 
 ## How I write
 
