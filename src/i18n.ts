@@ -8,6 +8,7 @@ export const categories = {
   csharp: { ko: 'C# / .NET', en: 'C# / .NET' },
   database: { ko: 'Database', en: 'Database' },
   factory: { ko: '공장자동화', en: 'Factory Automation' },
+  infra: { ko: 'Infra', en: 'Infra' },
   web: { ko: 'Web', en: 'Web' },
   tools: { ko: 'Tools', en: 'Tools' },
 } as const;
