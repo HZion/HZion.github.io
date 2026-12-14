@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" font-family="Pretendard, 'Apple SD Gothic Neo', 'Segoe UI', sans-serif" font-size="15">
+  <rect width="760" height="420" rx="16" fill="#ffffff"/>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2f55e4"/></marker></defs>
+  <line x1="60" y1="360" x2="60" y2="60" stroke="#2f55e4" stroke-width="3" marker-end="url(#a)"/>
+  <text x="60" y="390" text-anchor="middle" fill="#2f55e4" font-weight="700" font-size="13">START</text>
+  <g>
+    <rect x="100" y="310" width="620" height="54" rx="10" fill="#eef2ff"/>
+    <text x="124" y="343" font-weight="700" fill="#14161b">L1  Link</text>
+    <text x="300" y="343" fill="#5f6573">Cable, port LED, "Media disconnected"</text>
+    <rect x="100" y="244" width="620" height="54" rx="10" fill="#eef2ff"/>
+    <text x="124" y="277" font-weight="700" fill="#14161b">L2  MAC</text>
+    <text x="300" y="277" fill="#5f6573" font-family="'JetBrains Mono', Consolas, monospace" font-size="14">arp -a</text>
+    <rect x="100" y="178" width="620" height="54" rx="10" fill="#eef2ff"/>
+    <text x="124" y="211" font-weight="700" fill="#14161b">L3  IP</text>
+    <text x="300" y="211" fill="#5f6573" font-family="'JetBrains Mono', Consolas, monospace" font-size="14">ipconfig /all · ping</text>
+    <rect x="100" y="112" width="620" height="54" rx="10" fill="#eef2ff"/>
+    <text x="124" y="145" font-weight="700" fill="#14161b">L4  Port</text>
+    <text x="300" y="145" fill="#5f6573" font-family="'JetBrains Mono', Consolas, monospace" font-size="14">Test-NetConnection -Port</text>
+    <rect x="100" y="46" width="620" height="54" rx="10" fill="#2f55e4"/>
+    <text x="124" y="79" font-weight="700" fill="#ffffff">L7  App</text>
+    <text x="300" y="79" fill="#ffffff">Service status, app log, config</text>
+  </g>
+</svg>

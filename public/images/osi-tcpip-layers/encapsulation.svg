@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" font-family="Pretendard, 'Apple SD Gothic Neo', 'Segoe UI', sans-serif" font-size="14">
+  <rect width="760" height="400" rx="16" fill="#ffffff"/>
+  <g font-weight="700" fill="#5f6573" font-size="13">
+    <text x="30" y="68">Application</text><text x="30" y="148">Transport</text><text x="30" y="228">Internet</text><text x="30" y="308">Link</text>
+  </g>
+  <g text-anchor="middle" fill="#14161b">
+    <!-- data -->
+    <rect x="430" y="44" width="200" height="40" rx="6" fill="#ffe873"/><text x="530" y="69">Data</text>
+    <!-- segment -->
+    <rect x="330" y="124" width="100" height="40" rx="6" fill="#dfe5fb"/><text x="380" y="149">TCP Header</text>
+    <rect x="430" y="124" width="200" height="40" rx="6" fill="#ffe873"/><text x="530" y="149">Data</text>
+    <!-- packet -->
+    <rect x="230" y="204" width="100" height="40" rx="6" fill="#c9d3f8"/><text x="280" y="229">IP Header</text>
+    <rect x="330" y="204" width="100" height="40" rx="6" fill="#dfe5fb"/><text x="380" y="229">TCP Header</text>
+    <rect x="430" y="204" width="200" height="40" rx="6" fill="#ffe873"/><text x="530" y="229">Data</text>
+    <!-- frame -->
+    <rect x="130" y="284" width="100" height="40" rx="6" fill="#2f55e4"/><text x="180" y="309" fill="#fff">Eth Header</text>
+    <rect x="230" y="284" width="100" height="40" rx="6" fill="#c9d3f8"/><text x="280" y="309">IP Header</text>
+    <rect x="330" y="284" width="100" height="40" rx="6" fill="#dfe5fb"/><text x="380" y="309">TCP Header</text>
+    <rect x="430" y="284" width="200" height="40" rx="6" fill="#ffe873"/><text x="530" y="309">Data</text>
+    <rect x="630" y="284" width="60" height="40" rx="6" fill="#2f55e4"/><text x="660" y="309" fill="#fff">FCS</text>
+  </g>
+  <g font-weight="700" fill="#2f55e4" font-size="13">
+    <text x="650" y="149">Segment</text><text x="650" y="229">Packet</text><text x="700" y="350" text-anchor="end">Frame</text>
+  </g>
+  <g fill="#5f6573" font-size="12" text-anchor="middle">
+    <text x="380" y="190">+ Port</text><text x="280" y="270">+ IP Address</text><text x="180" y="350">+ MAC Address</text>
+  </g>
+  <text x="380" y="385" font-size="13" fill="#5f6573" text-anchor="middle">Send: top → bottom (wrap)   ·   Receive: bottom → top (unwrap)</text>
+</svg>

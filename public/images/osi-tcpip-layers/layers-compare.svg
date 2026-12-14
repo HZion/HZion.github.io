@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 470" font-family="Pretendard, 'Apple SD Gothic Neo', 'Segoe UI', sans-serif">
+  <rect width="760" height="470" rx="16" fill="#ffffff"/>
+  <g font-size="15" font-weight="700" fill="#5f6573" text-anchor="middle">
+    <text x="150" y="38">OSI 7 Layers</text>
+    <text x="400" y="38">TCP/IP 4 Layers</text>
+    <text x="630" y="38">Address / Device</text>
+  </g>
+  <!-- OSI -->
+  <g font-size="15" fill="#14161b">
+    <rect x="40" y="56" width="220" height="44" rx="8" fill="#eef2ff"/><text x="56" y="84">L7  Application</text>
+    <rect x="40" y="106" width="220" height="44" rx="8" fill="#eef2ff"/><text x="56" y="134">L6  Presentation</text>
+    <rect x="40" y="156" width="220" height="44" rx="8" fill="#eef2ff"/><text x="56" y="184">L5  Session</text>
+    <rect x="40" y="206" width="220" height="44" rx="8" fill="#dfe5fb"/><text x="56" y="234">L4  Transport</text>
+    <rect x="40" y="256" width="220" height="44" rx="8" fill="#c9d3f8"/><text x="56" y="284">L3  Network</text>
+    <rect x="40" y="306" width="220" height="44" rx="8" fill="#b3c1f4"/><text x="56" y="334">L2  Data Link</text>
+    <rect x="40" y="356" width="220" height="44" rx="8" fill="#b3c1f4"/><text x="56" y="384">L1  Physical</text>
+  </g>
+  <!-- TCP/IP -->
+  <g font-size="15" fill="#ffffff" text-anchor="middle" font-weight="700">
+    <rect x="300" y="56" width="200" height="144" rx="8" fill="#2f55e4"/><text x="400" y="133">Application</text>
+    <rect x="300" y="206" width="200" height="44" rx="8" fill="#2f55e4"/><text x="400" y="234">Transport</text>
+    <rect x="300" y="256" width="200" height="44" rx="8" fill="#2f55e4"/><text x="400" y="284">Internet</text>
+    <rect x="300" y="306" width="200" height="94" rx="8" fill="#2f55e4"/><text x="400" y="358">Link</text>
+  </g>
+  <!-- address / device -->
+  <g font-size="14" fill="#14161b" text-anchor="middle">
+    <text x="630" y="122">HTTP, DNS, SECS/HSMS</text><text x="630" y="142" fill="#5f6573">App / Server</text>
+    <text x="630" y="226">Port (TCP / UDP)</text><text x="630" y="244" fill="#5f6573">Firewall</text>
+    <text x="630" y="276">IP Address</text><text x="630" y="294" fill="#5f6573">Router / L3 Switch</text>
+    <text x="630" y="342">MAC Address</text><text x="630" y="360" fill="#5f6573">Switch</text>
+    <text x="630" y="384" fill="#5f6573">Cable / Wi-Fi</text>
+  </g>
+  <g stroke="#e7e9ee" stroke-width="2">
+    <line x1="530" y1="203" x2="730" y2="203"/><line x1="530" y1="253" x2="730" y2="253"/><line x1="530" y1="303" x2="730" y2="303"/>
+  </g>
+  <text x="380" y="440" font-size="13" fill="#5f6573" text-anchor="middle">L1 ~ L4: network / L5 ~ L7: application</text>
+</svg>
