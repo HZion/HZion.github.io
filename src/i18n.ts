@@ -78,8 +78,14 @@ export const postUrl = (p: Post) => {
   return `/${lang}/blog/${slug}/`;
 };
 
+// 공개 조건: draft가 아니고 pubDate가 빌드 시점 이전 (예약 발행)
+// pubDate가 날짜만 있으면 UTC 0시 = 한국 시간 오전 9시. 매일 자동 빌드가 그날 글을 올린다.
+// 검토용 미리보기는 SHOW_FUTURE=1 로 빌드하면 예약 글도 보인다 (배포에서는 쓰지 않음)
+export const isPublished = (e: { data: { draft?: boolean; pubDate: Date } }) =>
+  !e.data.draft && (process.env.SHOW_FUTURE === '1' || e.data.pubDate.valueOf() <= Date.now());
+
 export async function getPosts(lang: Lang) {
-  const all = await getCollection('blog', (e) => !e.data.draft);
+  const all = await getCollection('blog', isPublished);
   return all
     .filter((e) => splitId(e).lang === lang)
     .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());

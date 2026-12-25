@@ -3,6 +3,8 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [master]
+  schedule:
+    - cron: '5 0 * * *' # 매일 한국 시간 09:05 — 예약 글(pubDate가 오늘) 발행
   workflow_dispatch:
 
 permissions:
