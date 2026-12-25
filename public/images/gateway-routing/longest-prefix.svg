@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 290" font-family="Pretendard, 'Apple SD Gothic Neo', 'Segoe UI', sans-serif" font-size="14">
+  <rect width="760" height="290" rx="16" fill="#ffffff"/>
+  <text x="380" y="38" text-anchor="middle" font-weight="700" fill="#14161b">Destination: 10.20.5.7</text>
+  <g font-family="'JetBrains Mono', Consolas, monospace" font-size="13">
+    <rect x="60" y="60" width="640" height="44" rx="8" fill="#f4f5f7"/><text x="80" y="88" fill="#5f6573">0.0.0.0/0      → 192.168.10.1   (default)</text><text x="680" y="88" text-anchor="end" fill="#5f6573">match /0</text>
+    <rect x="60" y="114" width="640" height="44" rx="8" fill="#dfe5fb"/><text x="80" y="142" fill="#14161b">10.0.0.0/8     → 192.168.10.1</text><text x="680" y="142" text-anchor="end" fill="#14161b">match /8</text>
+    <rect x="60" y="168" width="640" height="44" rx="8" fill="#2f55e4"/><text x="80" y="196" fill="#fff">10.20.0.0/16   → 192.168.10.254</text><text x="680" y="196" text-anchor="end" fill="#fff">match /16 ✔</text>
+    <rect x="60" y="222" width="640" height="44" rx="8" fill="#ffffff" stroke="#e7e9ee"/><text x="80" y="250" fill="#5f6573">192.168.10.0/24 → On-link</text><text x="680" y="250" text-anchor="end" fill="#5f6573">no match</text>
+  </g>
+</svg>
