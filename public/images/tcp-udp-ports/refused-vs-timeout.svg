@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" font-family="Pretendard, 'Apple SD Gothic Neo', 'Segoe UI', sans-serif" font-size="13">
+  <rect width="760" height="300" rx="16" fill="#ffffff"/>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5f6573"/></marker></defs>
+  <g font-weight="700" fill="#14161b"><text x="40" y="44">A. Port closed</text><text x="40" y="164">B. Packet dropped (firewall / no route)</text></g>
+  <g fill="#14161b" text-anchor="middle" font-size="12">
+    <rect x="40" y="60" width="110" height="40" rx="8" fill="#eef2ff"/><text x="95" y="85">Client</text>
+    <rect x="610" y="60" width="110" height="40" rx="8" fill="#eef2ff"/><text x="665" y="85">Server</text>
+    <rect x="40" y="180" width="110" height="40" rx="8" fill="#eef2ff"/><text x="95" y="205">Client</text>
+    <rect x="610" y="180" width="110" height="40" rx="8" fill="#eef2ff"/><text x="665" y="205">Server</text>
+    <rect x="370" y="176" width="60" height="48" rx="8" fill="#f4f5f7" stroke="#5f6573"/><text x="400" y="205">FW</text>
+  </g>
+  <g stroke="#5f6573" stroke-width="2">
+    <line x1="150" y1="72" x2="606" y2="72" marker-end="url(#a)"/><line x1="610" y1="90" x2="154" y2="90" marker-end="url(#a)"/>
+    <line x1="150" y1="200" x2="366" y2="200" marker-end="url(#a)"/>
+  </g>
+  <g font-size="12" fill="#5f6573" text-anchor="middle"><text x="380" y="66">SYN</text><text x="380" y="108">RST (immediately)</text><text x="258" y="192">SYN, SYN, SYN ...</text><text x="510" y="205">no answer</text></g>
+  <rect x="40" y="118" width="680" height="28" rx="6" fill="#dfe5fb"/>
+  <text x="380" y="137" text-anchor="middle" fill="#14161b" font-family="'JetBrains Mono', Consolas, monospace" font-size="12">SocketException 10061 ConnectionRefused — fast</text>
+  <rect x="40" y="238" width="680" height="28" rx="6" fill="#f4f5f7"/>
+  <text x="380" y="257" text-anchor="middle" fill="#14161b" font-family="'JetBrains Mono', Consolas, monospace" font-size="12">SocketException 10060 TimedOut — after ~21 s</text>
+</svg>
