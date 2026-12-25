@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" font-family="Pretendard, 'Apple SD Gothic Neo', 'Segoe UI', sans-serif">
+  <rect width="760" height="330" rx="16" fill="#ffffff"/>
+  <g font-size="13" font-weight="700" fill="#5f6573">
+    <text x="30" y="76">IP Address</text><text x="30" y="146">Subnet Mask</text><text x="30" y="236">Network</text>
+  </g>
+  <!-- column headers -->
+  <g font-size="13" fill="#2f55e4" font-weight="700" text-anchor="middle">
+    <text x="351" y="34">Network (24 bit)</text><text x="633" y="34">Host (8 bit)</text>
+  </g>
+  <rect x="160" y="44" width="382" height="4" rx="2" fill="#2f55e4"/>
+  <rect x="552" y="44" width="162" height="4" rx="2" fill="#ffe873"/>
+  <g font-family="'JetBrains Mono', Consolas, monospace" font-size="15" text-anchor="middle" fill="#14161b">
+    <!-- IP -->
+    <rect x="160" y="56" width="120" height="30" rx="6" fill="#eef2ff"/><text x="220" y="76">11000000</text>
+    <rect x="291" y="56" width="120" height="30" rx="6" fill="#eef2ff"/><text x="351" y="76">10101000</text>
+    <rect x="422" y="56" width="120" height="30" rx="6" fill="#eef2ff"/><text x="482" y="76">00001010</text>
+    <rect x="553" y="56" width="120" height="30" rx="6" fill="#fff7c2"/><text x="613" y="76">00010100</text>
+    <g font-size="12" fill="#5f6573"><text x="220" y="104">192</text><text x="351" y="104">168</text><text x="482" y="104">10</text><text x="613" y="104">20</text></g>
+    <!-- mask -->
+    <rect x="160" y="126" width="120" height="30" rx="6" fill="#dfe5fb"/><text x="220" y="146">11111111</text>
+    <rect x="291" y="126" width="120" height="30" rx="6" fill="#dfe5fb"/><text x="351" y="146">11111111</text>
+    <rect x="422" y="126" width="120" height="30" rx="6" fill="#dfe5fb"/><text x="482" y="146">11111111</text>
+    <rect x="553" y="126" width="120" height="30" rx="6" fill="#f4f5f7"/><text x="613" y="146">00000000</text>
+    <g font-size="12" fill="#5f6573"><text x="220" y="174">255</text><text x="351" y="174">255</text><text x="482" y="174">255</text><text x="613" y="174">0</text></g>
+    <!-- result -->
+    <rect x="160" y="216" width="120" height="30" rx="6" fill="#2f55e4"/><text x="220" y="236" fill="#fff">11000000</text>
+    <rect x="291" y="216" width="120" height="30" rx="6" fill="#2f55e4"/><text x="351" y="236" fill="#fff">10101000</text>
+    <rect x="422" y="216" width="120" height="30" rx="6" fill="#2f55e4"/><text x="482" y="236" fill="#fff">00001010</text>
+    <rect x="553" y="216" width="120" height="30" rx="6" fill="#2f55e4"/><text x="613" y="236" fill="#fff">00000000</text>
+    <g font-size="12" fill="#5f6573"><text x="220" y="264">192</text><text x="351" y="264">168</text><text x="482" y="264">10</text><text x="613" y="264">0</text></g>
+  </g>
+  <line x1="160" y1="194" x2="673" y2="194" stroke="#14161b" stroke-width="1.5"/>
+  <text x="700" y="199" font-size="14" font-weight="700" fill="#14161b">AND</text>
+  <text x="380" y="308" font-size="14" fill="#5f6573" text-anchor="middle">192.168.10.20 / 255.255.255.0 (/24)  →  Network 192.168.10.0</text>
+</svg>

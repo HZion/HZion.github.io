@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 360" font-family="Pretendard, 'Apple SD Gothic Neo', 'Segoe UI', sans-serif" font-size="14">
+  <rect width="760" height="360" rx="16" fill="#ffffff"/>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5f6573"/></marker></defs>
+  <rect x="240" y="24" width="280" height="50" rx="10" fill="#eef2ff"/>
+  <text x="380" y="46" text-anchor="middle" font-weight="700" fill="#14161b">Send to 192.168.10.30</text>
+  <text x="380" y="64" text-anchor="middle" fill="#5f6573" font-size="12">My IP 192.168.10.20 / 255.255.255.0</text>
+  <line x1="380" y1="74" x2="380" y2="104" stroke="#5f6573" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="150" y="106" width="460" height="74" rx="10" fill="#ffffff" stroke="#2f55e4" stroke-width="2"/>
+  <text x="380" y="134" text-anchor="middle" font-weight="700" fill="#14161b">(Destination AND Mask) = (My IP AND Mask) ?</text>
+  <text x="380" y="160" text-anchor="middle" fill="#5f6573" font-family="'JetBrains Mono', Consolas, monospace" font-size="13">192.168.10.0  =  192.168.10.0</text>
+  <line x1="260" y1="180" x2="180" y2="230" stroke="#5f6573" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="500" y1="180" x2="580" y2="230" stroke="#5f6573" stroke-width="2" marker-end="url(#a)"/>
+  <text x="200" y="208" font-weight="700" fill="#2f55e4">YES</text><text x="545" y="208" font-weight="700" fill="#5f6573">NO</text>
+  <rect x="40" y="234" width="300" height="84" rx="10" fill="#2f55e4"/>
+  <text x="190" y="264" text-anchor="middle" font-weight="700" fill="#fff">Same network</text>
+  <text x="190" y="290" text-anchor="middle" fill="#fff" font-size="13">ARP for destination MAC → send directly</text>
+  <rect x="420" y="234" width="300" height="84" rx="10" fill="#eef2ff"/>
+  <text x="570" y="264" text-anchor="middle" font-weight="700" fill="#14161b">Different network</text>
+  <text x="570" y="290" text-anchor="middle" fill="#5f6573" font-size="13">ARP for gateway MAC → send to router</text>
+</svg>

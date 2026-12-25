@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" font-family="Pretendard, 'Apple SD Gothic Neo', 'Segoe UI', sans-serif" font-size="13">
+  <rect width="760" height="300" rx="16" fill="#ffffff"/>
+  <g font-weight="700" fill="#14161b" font-size="15">
+    <text x="30" y="72">/24</text><text x="30" y="152">/25</text><text x="30" y="232">/26</text>
+  </g>
+  <g fill="#5f6573" font-size="12">
+    <text x="30" y="90">256</text><text x="30" y="170">128 × 2</text><text x="30" y="250">64 × 4</text>
+  </g>
+  <g text-anchor="middle" fill="#14161b" font-family="'JetBrains Mono', Consolas, monospace" font-size="13">
+    <rect x="110" y="50" width="620" height="44" rx="8" fill="#2f55e4"/><text x="420" y="77" fill="#fff">.0 ~ .255  (hosts .1 ~ .254)</text>
+    <rect x="110" y="130" width="306" height="44" rx="8" fill="#6f8bf0"/><text x="263" y="157" fill="#fff">.0 ~ .127</text>
+    <rect x="424" y="130" width="306" height="44" rx="8" fill="#6f8bf0"/><text x="577" y="157" fill="#fff">.128 ~ .255</text>
+    <rect x="110" y="210" width="149" height="44" rx="8" fill="#c9d3f8"/><text x="184" y="237">.0 ~ .63</text>
+    <rect x="267" y="210" width="149" height="44" rx="8" fill="#c9d3f8"/><text x="341" y="237">.64 ~ .127</text>
+    <rect x="424" y="210" width="149" height="44" rx="8" fill="#c9d3f8"/><text x="498" y="237">.128 ~ .191</text>
+    <rect x="581" y="210" width="149" height="44" rx="8" fill="#c9d3f8"/><text x="655" y="237">.192 ~ .255</text>
+  </g>
+  <text x="420" y="284" font-size="13" fill="#5f6573" text-anchor="middle">192.168.10.0/24 split into /25 and /26  ·  usable hosts = 2^(32 − prefix) − 2</text>
+</svg>
