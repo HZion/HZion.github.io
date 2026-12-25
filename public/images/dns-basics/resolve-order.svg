@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" font-family="Pretendard, 'Apple SD Gothic Neo', 'Segoe UI', sans-serif" font-size="13">
+  <rect width="760" height="330" rx="16" fill="#ffffff"/>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5f6573"/></marker></defs>
+  <rect x="250" y="20" width="260" height="44" rx="8" fill="#eef2ff"/><text x="380" y="47" text-anchor="middle" font-weight="700" fill="#14161b">srv-db-01.corp.example.com ?</text>
+  <g text-anchor="middle">
+    <rect x="30" y="110" width="150" height="70" rx="10" fill="#dfe5fb"/><text x="105" y="140" font-weight="700" fill="#14161b">1. hosts file</text><text x="105" y="160" font-size="11" fill="#5f6573">drivers\etc\hosts</text>
+    <rect x="215" y="110" width="150" height="70" rx="10" fill="#dfe5fb"/><text x="290" y="140" font-weight="700" fill="#14161b">2. DNS cache</text><text x="290" y="160" font-size="11" fill="#5f6573">ipconfig /displaydns</text>
+    <rect x="400" y="110" width="150" height="70" rx="10" fill="#2f55e4"/><text x="475" y="140" font-weight="700" fill="#fff">3. DNS server</text><text x="475" y="160" font-size="11" fill="#fff">from ipconfig /all</text>
+    <rect x="585" y="110" width="150" height="70" rx="10" fill="#f4f5f7"/><text x="660" y="140" font-weight="700" fill="#14161b">4. LLMNR / NetBIOS</text><text x="660" y="160" font-size="11" fill="#5f6573">local fallback</text>
+  </g>
+  <g stroke="#5f6573" stroke-width="2"><line x1="180" y1="145" x2="211" y2="145" marker-end="url(#a)"/><line x1="365" y1="145" x2="396" y2="145" marker-end="url(#a)"/><line x1="550" y1="145" x2="581" y2="145" marker-end="url(#a)"/></g>
+  <text x="380" y="210" text-anchor="middle" fill="#5f6573" font-size="12">Stop at the first answer</text>
+  <rect x="375" y="236" width="200" height="70" rx="10" fill="#ffffff" stroke="#2f55e4" stroke-width="2"/>
+  <text x="475" y="262" text-anchor="middle" font-weight="700" fill="#14161b">Internal zone?</text>
+  <text x="475" y="284" text-anchor="middle" font-size="11" fill="#5f6573">yes → answer / no → forward</text>
+  <line x1="475" y1="180" x2="475" y2="232" stroke="#2f55e4" stroke-width="2" marker-end="url(#a)"/>
+</svg>
