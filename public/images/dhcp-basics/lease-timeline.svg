@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 230" font-family="Pretendard, 'Apple SD Gothic Neo', 'Segoe UI', sans-serif" font-size="13">
+  <rect width="760" height="230" rx="16" fill="#ffffff"/>
+  <rect x="60" y="80" width="320" height="40" rx="6" fill="#2f55e4"/>
+  <rect x="380" y="80" width="240" height="40" fill="#6f8bf0"/>
+  <rect x="620" y="80" width="80" height="40" rx="6" fill="#c9d3f8"/>
+  <g fill="#fff" font-weight="700" text-anchor="middle"><text x="220" y="105">Use IP</text><text x="500" y="105">Renew with same server</text></g>
+  <text x="660" y="105" text-anchor="middle" font-weight="700" fill="#14161b">Rebind</text>
+  <g stroke="#14161b" stroke-width="2"><line x1="60" y1="70" x2="60" y2="130"/><line x1="380" y1="70" x2="380" y2="130"/><line x1="620" y1="70" x2="620" y2="130"/><line x1="700" y1="70" x2="700" y2="130"/></g>
+  <g text-anchor="middle" font-weight="700" fill="#14161b"><text x="60" y="58">0%</text><text x="380" y="58">50% (T1)</text><text x="620" y="58">87.5% (T2)</text><text x="700" y="58">100%</text></g>
+  <g text-anchor="middle" fill="#5f6573" font-size="12"><text x="60" y="152">Ack</text><text x="380" y="152">unicast Request</text><text x="620" y="152">broadcast Request</text><text x="700" y="152">IP lost</text></g>
+  <text x="380" y="200" text-anchor="middle" fill="#5f6573" font-size="12">Example: lease 8 days → renew from day 4, rebind from day 7, expire on day 8</text>
+</svg>
