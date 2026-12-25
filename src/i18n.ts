@@ -78,6 +78,12 @@ export const postUrl = (p: Post) => {
   return `/${lang}/blog/${slug}/`;
 };
 
+// 시리즈 표시 이름. frontmatter의 series 값(키)은 한/영 같게 두고, 화면에만 언어별 이름을 보여 준다
+const seriesNames: Record<string, Partial<Record<Lang, string>>> = {
+  '사내 서버망 구축 공부': { en: 'Building an In-House Server Network' },
+};
+export const seriesLabel = (name: string, lang: Lang) => seriesNames[name]?.[lang] ?? name;
+
 // 공개 조건: draft가 아니고 pubDate가 빌드 시점 이전 (예약 발행)
 // pubDate가 날짜만 있으면 UTC 0시 = 한국 시간 오전 9시. 매일 자동 빌드가 그날 글을 올린다.
 // 검토용 미리보기는 SHOW_FUTURE=1 로 빌드하면 예약 글도 보인다 (배포에서는 쓰지 않음)

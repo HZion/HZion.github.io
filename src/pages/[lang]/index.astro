@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import BitMark from '../../components/BitMark.astro';
 import PostCard from '../../components/PostCard.astro';
 import Sidebar from '../../components/Sidebar.astro';
-import { languages, categories, ui, getPosts, groupSeries, postUrl, type Lang, type Category } from '../../i18n';
+import { languages, categories, ui, getPosts, groupSeries, postUrl, type Lang, type Category, seriesLabel } from '../../i18n';
 
 export function getStaticPaths() {
   return Object.keys(languages).map((lang) => ({ params: { lang } }));
@@ -63,7 +63,7 @@ const alternates = Object.fromEntries(Object.keys(languages).map((l) => [l, `/${
           <div class="series-grid">
             {series.map(([name, list]) => (
               <a class="series-card" href={postUrl(list[0])}>
-                <strong>{name}</strong>
+                <strong>{seriesLabel(name, lang)}</strong>
                 <span>{t.seriesCount(list.length)}</span>
                 <ol>{list.slice(0, 3).map((p) => <li>{p.data.title}</li>)}</ol>
               </a>
